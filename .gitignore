@@ -1,0 +1,12 @@
+node_modules/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+tests/.edge-test.mjs
+dist/
+.supabase/
+supabase/.temp/
+*OWNER*
+*access-private*

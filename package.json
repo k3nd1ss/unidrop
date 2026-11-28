@@ -1,0 +1,21 @@
+{
+  "name": "unidrop-supabase-free",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/database.test.mjs tests/edge.test.mjs",
+    "test:e2e": "playwright test",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.58.2"
+  }
+}

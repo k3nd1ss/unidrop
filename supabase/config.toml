@@ -1,0 +1,8 @@
+project_id = "unidrop"
+[functions.unidrop]
+# The handler validates every user JWT with Auth getUser(). Needed for cron and
+# current publishable API keys; this does NOT make the API unauthenticated.
+verify_jwt = false
+[auth]
+enabled = true
+enable_anonymous_sign_ins = true
