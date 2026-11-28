@@ -1,1 +1,10 @@
-{"provider":"supabase","plan":"free","projectRef":"gjwhrsaoeztzjlmrccoz","region":"eu-central-1","frontend":"pending","function":"unidrop"}
+{
+  "provider": "supabase",
+  "plan": "free",
+  "projectRef": "gjwhrsaoeztzjlmrccoz",
+  "region": "eu-central-1",
+  "frontend": "https://k3nd1ss.github.io/unidrop/",
+  "function": "unidrop",
+  "repository": "https://github.com/k3nd1ss/unidrop",
+  "authAnonymousEnabled": false
+}
