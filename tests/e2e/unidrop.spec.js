@@ -79,6 +79,7 @@ test('QR invitation with owner approval and a real edit conflict',async({browser
  await p.getByRole('button',{name:'Буфер',exact:true}).click();
  for(const page of [p,q]){await page.locator('.item.text').getByRole('button',{name:'Действия с элементом'}).click();await page.getByRole('button',{name:'Редактировать',exact:true}).click()}
  await p.getByRole('textbox',{name:'Содержимое'}).fill('First writer');await p.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await expect(p.locator('#modal')).not.toBeVisible();
  await q.getByRole('textbox',{name:'Содержимое'}).fill('Second writer');await q.getByRole('button',{name:'Сохранить',exact:true}).click();await expect(q.locator('#modal .error')).toContainText('уже изменён');
  await q.locator('#close-modal').click();await expect(q.locator('#feed')).toContainText('First writer');await a.close();await b.close();
 });
