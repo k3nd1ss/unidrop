@@ -6,5 +6,5 @@
   "frontend": "https://k3nd1ss.github.io/unidrop/",
   "function": "unidrop",
   "repository": "https://github.com/k3nd1ss/unidrop",
-  "authAnonymousEnabled": false
+  "authAnonymousEnabled": true
 }

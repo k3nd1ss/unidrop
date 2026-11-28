@@ -17,10 +17,16 @@ export class Cloud{
  async call(op,payload={}){
   if(op==='invite')payload={...payload,sitePath:new URL('.',location.href).pathname};
   const session=await this.auth(['create','join','recover'].includes(op));
-  let response;
-  try{response=await fetch(this.config.supabaseUrl+'/functions/v1/unidrop',{method:'POST',headers:{'Content-Type':'application/json','apikey':this.config.publishableKey,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({op,payload})})}
-  catch{throw Error('Нет связи с облаком. Проверьте интернет. Проект также мог быть приостановлен владельцем.')}
-  let data;try{data=await response.json()}catch{throw Error('Облако временно недоступно. Попробуйте позже.')}
+  const readable=['state','items','file'].includes(op);let response,data;
+  for(let attempt=0;attempt<(readable?2:1);attempt++){
+   try{
+    response=await fetch(this.config.supabaseUrl+'/functions/v1/unidrop',{method:'POST',signal:AbortSignal.timeout(readable?6000:12000),headers:{'Content-Type':'application/json','apikey':this.config.publishableKey,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({op,payload})});
+    data=await response.json();break;
+   }catch{
+    if(readable&&attempt===0){await new Promise(resolve=>setTimeout(resolve,250));continue}
+    throw Error(readable?'Нет связи с облаком. Повторите после восстановления интернета.':'Нет ответа облака. Проверьте историю перед повтором: действие могло сохраниться.');
+   }
+  }
   if(!response.ok)throw Object.assign(Error(data.error||'Облако отклонило запрос'),{status:response.status});
   return data;
  }
@@ -43,7 +49,7 @@ export class Cloud{
   const channel=this.client.channel('ud:'+session.user.id+':'+crypto.randomUUID()).on('postgres_changes',{event:'*',schema:'public',table:'ud_events',filter:'uid=eq.'+session.user.id},()=>{if(!closed)handlers.sync()});
   channel.subscribe(status=>{if(closed)return;connection.readyState=status==='SUBSCRIBED'?1:0;if(connection.readyState){handlers.open();handlers.sync()}else handlers.error()});
   // Revocation is also rechecked while visible if a Realtime event was missed.
-  timer=setInterval(async()=>{if(closed||document.hidden)return;try{await this.call('state')}catch(e){if(e.status===401)handlers.revoked();else handlers.error()}},120000);
+  timer=setInterval(async()=>{if(closed||document.hidden)return;try{await this.call('state');if(!closed)handlers.sync()}catch(e){if(e.status===401)handlers.revoked();else handlers.error()}},120000);
   return connection;
  }
  async fileUrl(id,variant='download'){

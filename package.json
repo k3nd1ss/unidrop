@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/database.test.mjs tests/edge.test.mjs",
+    "test": "node --test tests/database.test.mjs tests/edge.test.mjs tests/client.test.mjs",
     "test:e2e": "playwright test",
     "preview": "node scripts/preview.mjs"
   },

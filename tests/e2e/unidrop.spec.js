@@ -47,6 +47,9 @@ test('two independent devices: text, link, image, file, sync, restore, conflict 
  await p.getByRole('button',{name:'Отменить',exact:true}).click();await expect(q.locator('.item.text')).toHaveCount(1);
  await b.setOffline(true);await add(p,'Offline recovery');await b.setOffline(false);await expect(q.locator('#feed')).toContainText('Offline recovery');
  await q.reload();await expect(q.locator('#feed')).toContainText('Edited on phone');
+ // History is fetched before the WebSocket subscription has finished opening.
+ // Confirm reconnect before asserting immediate push delivery of revocation.
+ await expect(q.locator('#connection')).toContainText('на связи');
  await p.locator('#search').fill('sample.txt');await expect(p.locator('.item')).toHaveCount(1);await p.locator('#search').fill('');await expect(p.locator('.item')).toHaveCount(5);
  await p.screenshot({path:'test-results/desktop.png',fullPage:true,animations:'disabled'});
  await p.getByRole('button',{name:'Устройства',exact:false}).first().click();await expect(p.locator('.device-card')).toHaveCount(2);
